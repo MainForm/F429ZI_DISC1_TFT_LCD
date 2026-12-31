@@ -33,7 +33,8 @@ TFT_LCD::ILI9341 lcd(
         .WR = {WRX_DCX_GPIO_Port,WRX_DCX_Pin},      // WR
         .RD = {RDX_GPIO_Port,RDX_Pin},              // RD
         .hltdc = &hltdc,
-        .hdma2d = &hdma2d
+        .hdma2d = &hdma2d,
+        .delayMs = [](uint32_t ms) { osDelay(ms); }
     }
 );
 
